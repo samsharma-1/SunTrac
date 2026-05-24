@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.local
+*.tmp
+*.log
+desktop.ini
+
+# Private project/reference material
+*.pdf
+*.docx
+*.pptx
+*.txt
+*.make
+*.zip
+docs/
+
+# Local extraction/helper scripts
+scratch_read.py
+unzip.py
