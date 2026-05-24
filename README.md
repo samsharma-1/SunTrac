@@ -4,6 +4,12 @@ SunTrac is a solar energy monitoring dashboard built with React, TypeScript, Vit
 
 The public repository focuses on the application layer and intentionally excludes private research notes, project explanation documents, hardware diagrams, and other confidential material.
 
+## Live Dashboard
+
+Open the dashboard in your browser:
+
+https://samsharma-1.github.io/SunTrac/
+
 ## Highlights
 
 - Real-time dashboard for panel, battery, inverter, load, temperature, and efficiency metrics
