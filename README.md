@@ -1,33 +1,59 @@
 # SunTrac
 
-React + Vite dashboard app.
+SunTrac is a solar energy monitoring dashboard built with React, TypeScript, Vite, Tailwind CSS, and Recharts. It presents live system metrics, simulated telemetry, anomaly alerts, relay states, and health views in a recruiter-friendly web interface.
 
-## One-click launch
+The public repository focuses on the application layer and intentionally excludes private research notes, project explanation documents, hardware diagrams, and other confidential material.
 
-Double-click:
+## Highlights
+
+- Real-time dashboard for panel, battery, inverter, load, temperature, and efficiency metrics
+- Interactive simulator for solar irradiance, ambient temperature, tilt angle, load demand, and hotspot conditions
+- Alert center for fault, weather, battery, inverter, and relay status events
+- Comparison and analytics screens for reviewing energy behavior
+- Responsive layout for desktop and mobile presentation
+- One-click Windows launcher for quick demos
+- Privacy-safe repository structure for public review
+
+## Tech Stack
+
+- React 18
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+- React Router
+- Lucide React icons
+- Radix UI based component primitives
+
+## Quick Start
+
+```bash
+npm install
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+On Windows, you can also double-click:
 
 ```text
 Launch SunTrac.bat
 ```
 
-The app opens at:
-
-```text
-http://localhost:5173
-```
-
-Keep the command window open while using the app. Press `Ctrl+C` in that window to stop it.
-
-## Developer commands
+## Available Scripts
 
 ```bash
-npm install
-npm run dev
-npm run build
-npm run preview
+npm run dev        # start local development server
+npm run build      # create production build
+npm run preview    # preview production build
+npm run typecheck  # run TypeScript validation
 ```
 
-## App structure
+## Project Structure
 
 ```text
 SunTrac/
@@ -44,7 +70,7 @@ SunTrac/
       Alerts.tsx
       Comparison.tsx
       Settings.tsx
-      ...
+      ui/
   styles/
     index.css
     theme.css
@@ -55,3 +81,30 @@ SunTrac/
   vite.config.ts
   Launch SunTrac.bat
 ```
+
+## Current Scope
+
+This version runs as a frontend dashboard with simulated telemetry. It is suitable for demos, UI review, and extension toward real IoT data pipelines.
+
+Planned integration points:
+
+- MQTT telemetry ingestion
+- Backend API for historical data
+- Database-backed event and sensor logs
+- Hardware confirmation for relay commands
+
+## Privacy Boundary
+
+The repository does not include confidential documents such as detailed project explanations, internal notes, private PDFs, circuit references, presentations, generated archives, or environment files.
+
+## Build Verification
+
+The app is expected to pass:
+
+```bash
+npm run build
+```
+
+## License
+
+This project is available for portfolio and academic review. See [LICENSE](LICENSE).

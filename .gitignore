@@ -19,6 +19,9 @@ desktop.ini
 *.make
 *.zip
 docs/
+!docs/
+docs/*
+!docs/ARCHITECTURE.md
 
 # Local extraction/helper scripts
 scratch_read.py

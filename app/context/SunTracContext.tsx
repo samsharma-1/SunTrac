@@ -19,6 +19,9 @@ export interface Alert {
   status: "active" | "pending" | "resolved";
 }
 
+type BatteryStatus = "charging" | "discharging" | "idle" | "isolated";
+type InverterStatus = "online" | "overload" | "isolated";
+
 interface SunTracContextType {
   // Telemetry Metrics
   panels: PanelData[];
@@ -28,14 +31,14 @@ interface SunTracContextType {
     temp: number;
     soc: number;
     soh: number;
-    status: "charging" | "discharging" | "idle" | "isolated";
+    status: BatteryStatus;
   };
   inverter: {
     voltage: number;
     current: number;
     power: number;
     frequency: number;
-    status: "online" | "overload" | "isolated";
+    status: InverterStatus;
   };
   load: number; // Watts
   overallPower: number; // Watts
@@ -156,14 +159,14 @@ export function SunTracProvider({ children }: { children: React.ReactNode }) {
     temp: 28,
     soc: 82,
     soh: 98,
-    status: "idle" as const,
+    status: "idle" as BatteryStatus,
   });
   const [inverter, setInverter] = useState({
     voltage: 230,
     current: 0,
     power: 0,
     frequency: 50,
-    status: "online" as const,
+    status: "online" as InverterStatus,
   });
 
   const [overallPower, setOverallPower] = useState(0);
@@ -225,8 +228,6 @@ export function SunTracProvider({ children }: { children: React.ReactNode }) {
       // For simplicity in UI flow, let's treat them as parallel outputs feeding the charge controller
       const activePanels = calculatedPanels.filter(p => !p.isIsolated);
       const totalPanelPower = activePanels.reduce((sum, p) => sum + (p.voltage * p.current), 0);
-      const avgPanelVoltage = activePanels.length > 0 ? activePanels.reduce((sum, p) => sum + p.voltage, 0) / activePanels.length : 0;
-      const totalPanelCurrent = activePanels.reduce((sum, p) => sum + p.current, 0);
 
       // 3. Charge Controller & Battery Dynamics
       // Convert panel power (e.g. ~40V DC) to Battery charge (48V nominal DC)
@@ -256,7 +257,7 @@ export function SunTracProvider({ children }: { children: React.ReactNode }) {
       let newSoc = battery.soc + (batCurrent * 0.02); // simplified integrator
       newSoc = Math.min(100, Math.max(0, newSoc));
 
-      let batStatus: "charging" | "discharging" | "idle" | "isolated" = "idle";
+      let batStatus: BatteryStatus = "idle";
       if (batteryIsolated) {
         batStatus = "isolated";
       } else if (batCurrent > 0.5) {
@@ -276,7 +277,7 @@ export function SunTracProvider({ children }: { children: React.ReactNode }) {
 
       // 4. Inverter Calculations
       let invPower = loadDemand;
-      let invStatus: "online" | "overload" | "isolated" = "online";
+      let invStatus: InverterStatus = "online";
       
       if (inverterIsolated || batteryIsolated && totalPanelPower === 0) {
         invPower = 0;
@@ -351,11 +352,12 @@ export function SunTracProvider({ children }: { children: React.ReactNode }) {
       // B. MPU6050 Solar Tracking / Tilt Misalignment
       const errorX = Math.abs(tiltAngleX - optimalTiltX);
       const errorY = Math.abs(tiltAngleY - optimalTiltY);
+      const alignmentFactor = Math.cos(errorX * (Math.PI / 180)) * Math.cos(errorY * (Math.PI / 180));
       if (errorX > 10 || errorY > 10) {
         addAlert(
           "warning",
           "Tilt Alignment Warning",
-          `MPU6050 sensor reports deviation from solar optimal tracking trajectory (X: ${tiltAngleX}°, Target X: ${optimalTiltX}°). Efficiency reduced by ${( (1 - tiltFactor) * 100 ).toFixed(0)}%.`
+          `MPU6050 sensor reports deviation from solar optimal tracking trajectory (X: ${tiltAngleX}°, Target X: ${optimalTiltX}°). Efficiency reduced by ${((1 - alignmentFactor) * 100).toFixed(0)}%.`
         );
       }
 
