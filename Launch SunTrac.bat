@@ -24,11 +24,11 @@ if not exist "node_modules\" (
 
 echo Starting SunTrac...
 echo.
-echo The app will open at http://localhost:3000
+echo The app will open at http://localhost:3000/SunTrac/
 echo Keep this window open while using the app.
 echo Press Ctrl+C in this window to stop SunTrac.
 
-start "" "http://localhost:3000"
+start "" "http://localhost:3000/SunTrac/"
 call npm run dev -- --host 127.0.0.1 --port 3000
 
 pause
