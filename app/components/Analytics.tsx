@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area } from "recharts";
-import { TrendingUp, Zap, DollarSign, Calendar } from "lucide-react";
+import { TrendingUp, Zap, IndianRupee, Calendar } from "lucide-react";
 
 const energyProductionData = [
   { month: "Jan", production: 320, consumption: 280 },
@@ -56,11 +56,11 @@ export function Analytics() {
         <div className="bg-gray-900 border border-gray-800 rounded-lg p-6">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-yellow-500/20 rounded-lg">
-              <DollarSign className="text-yellow-400" size={20} />
+              <IndianRupee className="text-yellow-400" size={20} />
             </div>
             <p className="text-sm text-gray-400">Energy Savings</p>
           </div>
-          <p className="text-2xl font-bold text-gray-100">$324</p>
+          <p className="text-2xl font-bold text-gray-100">₹324</p>
           <p className="text-xs text-yellow-400 mt-1">This month</p>
         </div>
 
